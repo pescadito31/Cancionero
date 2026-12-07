@@ -6,7 +6,7 @@
 <title>Cancionero católico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f5f6f8;
@@ -16,6 +16,7 @@
     --line: #e2e5ea;
     --accent: #2c4a86;
     --gold: #b0842f;
+    --mark: rgba(176, 132, 47, .18);
     --radius: 14px;
     --ui: "Figtree", system-ui, sans-serif;
     --read: "Newsreader", Georgia, serif;
@@ -23,12 +24,13 @@
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #12161f;
-      --surface: #1a202c;
+      --surface: #0055ff;
       --ink: #e8ebf1;
       --muted: #8f99ab;
       --line: #2a3242;
       --accent: #8fb0ee;
       --gold: #d3a955;
+      --mark: rgba(211, 169, 85, .22);
     }
   }
   * { box-sizing: border-box; }
@@ -111,6 +113,18 @@
   }
   .lyrics { font-family: var(--read); font-size: var(--lyrics-size, 1.35rem); line-height: 1.65; max-width: 34em; }
   .lyrics p { margin: 0 0 1.6em; }
+
+  /* Resaltado: lo que va entre *asteriscos* */
+  .lyrics strong {
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--mark);
+    padding: 0 .2em;
+    border-radius: 4px;
+  }
+  /* Estribillo: estrofa que empieza con > */
+  .lyrics .coro { border-left: 3px solid var(--gold); padding-left: 16px; font-style: italic; }
+
   .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
 
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -123,7 +137,7 @@
   <section id="home">
     <header>
       <h1>Cancionero</h1>
-      <p>Cantos católicos para rezar y cantar en comunidad.</p>
+      <p>Canciones para acompañar la procesión.</p>
     </header>
     <ol id="list" class="list"></ol>
   </section>
@@ -160,54 +174,212 @@
        3. Para separar estrofas, dejá una línea en blanco.
        4. El orden en que las pongas es el orden del libro.
 
+     Para RESALTAR texto, ponelo entre asteriscos:
+          Dios te salve, *María*
+          Bendita tú eres entre **todas las mujeres**
+       (con uno o dos asteriscos da igual)
+
+     Para marcar un ESTRIBILLO, poné > al comienzo de cada línea:
+          > Dios te salve, María,
+          > llena eres de gracia,
+
      No uses el símbolo ` (comilla invertida) dentro de las letras.
      ================================================================ */
   const CANCIONERO = `
 
-=== Salve Regina
-Salve, Regina, mater misericordiae,
-vita, dulcedo et spes nostra, salve.
-Ad te clamamus, exsules filii Hevae.
+=== CANTO 1 (CONTIGO, MARÍA)
 
-Ad te suspiramus, gementes et flentes
-in hac lacrimarum valle.
+Quiero caminar contigo María
+Pues tú eres mi madre eres mi guía
+Tú eres para mi el más grande ejemplo
+De santidad de humildad
 
-Eia ergo, advocata nostra,
-illos tuos misericordes oculos ad nos converte.
+Quiero caminar contigo María
+No solo un momento todos los días
+Necesito tu amor de madre
+Tu intercesión ante el señor
 
-Et Iesum, benedictum fructum ventris tui,
-nobis post hoc exsilium ostende.
+*Guía mis pasos llévame al cielo*
+*Bajo tu manto no tengo miedo*
+*Llena de gracia, ave María*
+*Hoy yo te ofrezco toda mi vida*
 
-O clemens, o pia, o dulcis Virgo Maria.
+Quiero caminar contigo María
+Madre en el dolor y en la alegría
+Tú que fuiste fiel hasta el extremo
+Fiel en la cruz, fiel a Jesús
 
-=== Gena
-Dios te salve, María,
-llena eres de gracia,
-el Señor es contigo.
+=== CANTO 2 (MADRE)
 
-Bendita tú eres entre todas las mujeres,
-y bendito es el fruto de tu vientre, Jesús.
+Madre, hoy quiero hablarte una vez más,
+estar cerca de tu corazón, junto a vos.
+Y quiero contarte que ya estoy 
+en la lucha diaria por lograr la santidad.
 
-Santa María, Madre de Dios,
-ruega por nosotros, pecadores,
-ahora y en la hora de nuestra muerte.
-Amén.
+Quiero que tú me vayas guiando 
+por ese camino que escogí, ser como el Padre.
+Pero tengo miedo de caer,
+y en la oscuridad no ver, pero Madre, tú estarás allí.
 
-=== Tantum Ergo
-Tantum ergo Sacramentum
-veneremur cernui:
-et antiquum documentum
-novo cedat ritui:
-praestet fides supplementum
-sensuum defectui.
+El mal va dejando huellas tras de sí,
+pero el joven quiere construir un mundo nuevo,
+donde el hombre tenga que luchar 
+para que Cristo pueda reinar junto a su Padre.
 
-Genitori, Genitoque
-laus et iubilatio,
-salus, honor, virtus quoque
-sit et benedictio:
-procedenti ab utroque
-compar sit laudatio.
-Amen.
+Mi respuesta para el mundo es la misión,
+y yo, Madre, me consagro a vos, por entero.
+Sos la dueña de mi corazón, Madre humilde esclava del Señor,
+hazme fuerte en la Alianza de amor.
+
+=== CANTO 3 (JUNTO A TÍ MARÍA)
+
+Junto a ti, María
+Como un niño quiero estar
+Tómame en tus brazos
+Guíame en mi caminar
+
+Quiero que me eduques
+Que me enseñes a rezar
+Hazme transparente
+Lléname de paz
+
+*Madre, madre, madre, madre*
+*Madre, madre, madre, madre*
+
+Gracias, madre mía
+Por llevarnos a Jesús
+Haznos más humildes
+Tan sencillos como tú
+
+Gracias, madre mía
+Por abrir tu corazón
+Porque nos congregas
+Y nos das tu amor
+
+=== CANTO 4 (DULCE DONCELLA)
+
+Estamos vivos y vivimos
+amarte es nuestro destino
+aunque este viaje es distinto 
+sólo hay un solo camino.
+Llegar a vos...
+
+Sólo quedó hierba seca
+por donde antes pisamos
+hoy hay flores de pureza 
+pues hacia Ti caminamos.
+Espéranos...
+
+     *Dulce doncella te seguiré*
+     *tú eres mi estrella, te alcanzaré*
+     *yo sé que sí...*
+
+En la ruta de mis días
+el viaje fue muy pesado
+hasta que hallé una doncella
+y así juntos caminamos.
+Para llegar...
+
+Me demostró que en la vida
+el amor es necesario
+el que hasta ayer se evadía
+al puente al fin ha llegado.
+Lo cruzará...
+
+A veces se siente sola
+por los que aún no han llegado
+pero no los abandona
+sus huellas les va dejando.
+Las seguirán...
+
+El amor que nos ha dado
+es la mejor comprensión
+la irrealidad fue pasado
+el presente es nuestro Dios.
+hasta el final...
+
+=== CANTO 5 (MADRE DE NUESTRO PUEBLO)
+
+Fuiste una chica humilde, 
+creyente y pura, fuiste la que esperaba al Salvador, 
+fuiste el surco abierto, fuiste el Sí a Dios, 
+cuando el amor divino te fecundó
+
+*Santa María, Madre de Dios,*
+*junto a tu Hijo reúnenos.* 
+*Madre y patrona de nuestro pueblo*
+*Virgen María, bendícenos*
+*Virgen María bendícenos*
+
+Fuiste la que llevaste con tu visita
+esa feliz noticia del Salvador.
+Fuiste la que anunciaste la nueva
+creación, cuando, a tu voz,
+la vida se estremeció.
+
+Fuiste la que comiste el pan del destierro, 
+la que buscaste al Niño en Jerusalén.
+Fuiste la que guardaste todo en tu corazón,
+fuiste la que creíste sin comprender.
+
+Fuiste la que estuviste con los Apóstoles,
+esperando al Espíritu en oración,
+fuiste la que animaste la evangelización
+cuando la Iglesia al mundo se propagó.
+
+=== CANTO 6 (UNA ENTRE TODAS)
+    
+Una entre todas fue la escogida
+Fuiste tú, María, la elegida
+Madre del Señor
+Madre del Salvador
+
+*María, llena de gracia y consuelo*
+*Ven a caminar con el pueblo*
+*Madre nuestra, eres tú (2 veces)*
+
+Ruega por nosotros, pecadores de esta tierra
+Ruega por el pueblo que en su Dios espera
+Madre del Señor
+Madre del Salvador
+
+=== CANTO 7 (MADRE DE NUESTRO PUEBLO)
+
+Fuiste el canto nuevo de mundo nuevo,
+a toda voz gritaste: Dios es amor,
+levanta a los humildes, derriba al poderoso,
+Él salva a los que esperan liberación.
+
+*Santa María, Madre de Dios,*
+*junto a tu Hijo reúnenos.*
+*Madre y patrona de nuestro pueblo*
+*Virgen María, bendícenos*
+*Virgen María, bendícenos* 
+
+Fuiste a Belén madura del fruto santo,
+y por ser de los pobres nadie te abrió.
+Fuiste la que alumbraste nuestra noche y dolor
+cuando la luz del mundo de ti nació.
+
+Fuiste a ofrecer al Niño en el Templo santo,
+Dios te confió el destino del Salvador: 
+Luz para las naciones, signo de división,
+y el filo de una espada en tu corazón.
+
+=== CANTO 8 (A MARÍA LE GUSTA TANTO)
+
+*A María le gusta tanto*
+*A María le gusta tanto*
+*recibirnos cantando.* (Bis)
+
+Cantaremos, bailaremos, rezaremos
+para llegar a la Madre del Señor amado.(Bis)
+
+Le traeremos a sus pies la pureza y sencillez
+de las flores que están en el campo. (Bis) 
+
+María, María, María, Madre de todos
+los que aquí llegamos. (Bis)
 
 `;
 
@@ -250,6 +422,19 @@ Amen.
     });
   }
 
+  // Agrega una línea al párrafo, convirtiendo *texto* o **texto** en resaltado
+  function addLine(p, line) {
+    line.split(/(\*+[^*]+\*+)/).forEach((part) => {
+      if (/^\*+[^*]+\*+$/.test(part)) {
+        const b = document.createElement("strong");
+        b.textContent = part.replace(/^\*+|\*+$/g, "");
+        p.appendChild(b);
+      } else if (part) {
+        p.appendChild(document.createTextNode(part));
+      }
+    });
+  }
+
   function showSong(i) {
     current = i;
     const song = songs[i];
@@ -259,9 +444,13 @@ Amen.
     box.innerHTML = "";
     song.lyrics.split(/\n\s*\n/).forEach((stanza) => {
       const p = document.createElement("p");
+      if (stanza.trimStart().startsWith(">")) {
+        p.className = "coro";
+        stanza = stanza.replace(/^[ \t]*>[ \t]?/gm, "");
+      }
       stanza.split("\n").forEach((line, k) => {
         if (k) p.appendChild(document.createElement("br"));
-        p.appendChild(document.createTextNode(line));
+        addLine(p, line);
       });
       box.appendChild(p);
     });
